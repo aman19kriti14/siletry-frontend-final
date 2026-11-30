@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './lib/auth';
 import Layout from './components/Layout';
 import { Loading } from './components/ui';
@@ -19,9 +19,19 @@ import Reports from './pages/Reports';
 import Billing from './pages/Billing';
 import SettingsPage from './pages/Settings';
 import Simulator from './pages/Simulator';
+import Display from './pages/Display';
 
 export default function App() {
   const { user, ready } = useAuth();
+  const { pathname } = useLocation();
+  // Waiting-room TV: public, no login, no app chrome
+  if (pathname.startsWith('/display/')) {
+    return (
+      <Routes>
+        <Route path="/display/:code" element={<Display />} />
+      </Routes>
+    );
+  }
   if (!ready) return <Loading />;
   if (!user) {
     return (
