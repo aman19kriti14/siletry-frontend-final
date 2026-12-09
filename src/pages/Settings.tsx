@@ -182,7 +182,7 @@ function PasswordCard() {
   const save = async () => {
     try {
       await api.post('/api/auth/password', { currentPassword: current || undefined, newPassword: next });
-      toast(data.hasPassword ? 'Password changed' : 'Password set. You can now sign in with it too.');
+      toast(data.hasPassword ? 'Password changed' : 'Password set');
       setCurrent('');
       setNext('');
       reload();
@@ -193,9 +193,6 @@ function PasswordCard() {
   return (
     <div className="card card-pad">
       <h3 style={{ fontSize: 18 }}>{data.hasPassword ? 'Change password' : 'Set a password'}</h3>
-      <p className="muted mt-8" style={{ fontSize: 13.5 }}>
-        {data.hasPassword ? 'You can also sign in with a WhatsApp code any time.' : 'You sign in with WhatsApp codes. Add a password if you also want to sign in without your phone.'}
-      </p>
       <div className="col gap-12 mt-12">
         {data.hasPassword && <input className="input" type="password" placeholder="Current password" value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" />}
         <input className="input" type="password" placeholder="New password (8+ characters)" value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" />
