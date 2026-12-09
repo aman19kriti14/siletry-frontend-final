@@ -48,10 +48,10 @@ export default function AuthShell({ topRight, children }: { topRight: ReactNode;
 }
 
 /** One wide box for a 6-digit code. Submits itself when full. */
-export function CodeInput({ value, onChange, onComplete }: { value: string; onChange: (v: string) => void; onComplete?: (v: string) => void }) {
+export function CodeInput({ value, onChange, onComplete, invalid }: { value: string; onChange: (v: string) => void; onComplete?: (v: string) => void; invalid?: boolean }) {
   return (
     <input
-      className="code-input"
+      className={`code-input ${invalid ? 'invalid' : ''}`}
       autoFocus
       inputMode="numeric"
       autoComplete="one-time-code"
@@ -71,7 +71,7 @@ export function TestCodeBanner({ code }: { code?: string }) {
   if (!code) return null;
   return (
     <div className="banner warn">
-      Test mode: WhatsApp isn't connected yet, so here's your code: <b style={{ letterSpacing: 2 }}>{code}</b>
+      Test mode: email isn't set up, so here's your code: <b style={{ letterSpacing: 2 }}>{code}</b>
     </div>
   );
 }
@@ -87,4 +87,15 @@ export function CodeSentHeading({ ticket }: { ticket: { channel?: string; sentTo
       </p>
     </div>
   );
+}
+
+/** Red message under a field. */
+export function FieldError({ children }: { children?: ReactNode }) {
+  if (!children) return null;
+  return <div className="field-error" role="alert">{children}</div>;
+}
+
+/** Turns a server error into a readable message. */
+export function messageOf(e: unknown): string {
+  return e instanceof Error && e.message ? e.message : 'Something went wrong. Try again.';
 }

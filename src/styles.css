@@ -772,3 +772,8 @@ p { margin: 0; }
 .match:hover { border-color: var(--primary); }
 .token-done { text-align: center; padding: 8px 0 4px; }
 .token-done .big { font-size: 72px; font-weight: 800; line-height: 1.05; color: var(--primary); margin: 4px 0 8px; }
+
+/* Field errors */
+.field-error { color: var(--red); font-size: 14px; margin-top: 2px; line-height: 1.4; }
+.field-error a { color: var(--red); font-weight: 600; text-decoration: underline; }
+.input.invalid, .input-suffix.invalid, .input-prefix.invalid, .code-input.invalid { border-color: var(--red) !important; box-shadow: 0 0 0 3px var(--red-bg); }
