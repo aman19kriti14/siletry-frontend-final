@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Building2, MessageCircle, ArrowLeft } from 'lucide-react';
+import { Building2, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
 import AuthShell, { CodeInput, CodeSentHeading, TestCodeBanner } from '../components/AuthShell';
@@ -117,12 +117,7 @@ export default function Login() {
                   <button type="button" onClick={() => setShow((s) => !s)}>{show ? 'Hide' : 'Show'}</button>
                 </div>
               </div>
-            ) : (
-              <div className="banner info" style={{ alignItems: 'flex-start' }}>
-                <MessageCircle size={20} style={{ flexShrink: 0, marginTop: 1 }} />
-                <span>We'll email you a 6-digit code. No password needed.</span>
-              </div>
-            )}
+            ) : null}
             <label className="row" style={{ cursor: 'pointer', fontSize: 15 }}>
               <input type="checkbox" className="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
               Keep me signed in on this computer for 30 days

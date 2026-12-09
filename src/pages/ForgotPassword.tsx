@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
 import AuthShell, { CodeInput, CodeSentHeading, TestCodeBanner } from '../components/AuthShell';
@@ -82,10 +82,6 @@ export default function ForgotPassword() {
             <label>Email or mobile</label>
             <input className="input input-lg" required autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)}
               placeholder="anitha@nandiniclinic.in" autoComplete="username" />
-          </div>
-          <div className="banner info" style={{ alignItems: 'flex-start' }}>
-            <MessageCircle size={20} style={{ flexShrink: 0, marginTop: 1 }} />
-            <span>No access to that email? Ask the clinic owner to set a new password for you in Settings → Team.</span>
           </div>
           <button className="btn btn-primary btn-xl" disabled={busy}>{busy ? 'Sending code…' : 'Send code'}</button>
         </form>

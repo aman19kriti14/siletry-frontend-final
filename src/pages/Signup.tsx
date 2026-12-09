@@ -81,7 +81,6 @@ export default function Signup() {
           <div className="field">
             <label>Your mobile (WhatsApp)</label>
             <div className="input-prefix lg"><span>+91</span><input required inputMode="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} placeholder="98450 00000" /></div>
-            <span className="hint">For login codes and emergency alerts. Not shown to patients.</span>
           </div>
           <div className="field">
             <label>Create a password</label>
@@ -89,7 +88,6 @@ export default function Signup() {
               <input type={showPw ? 'text' : 'password'} required minLength={8} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" placeholder="At least 8 characters" />
               <button type="button" onClick={() => setShowPw((s) => !s)}>{showPw ? 'Hide' : 'Show'}</button>
             </div>
-            <span className="hint">You can also sign in with a one-time code anytime.</span>
           </div>
           <div className="field"><label>Clinic name</label><input className="input input-lg" required value={f.clinicName} onChange={(e) => setF({ ...f, clinicName: e.target.value })} placeholder="Nandini Clinic" /></div>
           <div className="field">
