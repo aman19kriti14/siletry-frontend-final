@@ -777,3 +777,15 @@ p { margin: 0; }
 .field-error { color: var(--red); font-size: 14px; margin-top: 2px; line-height: 1.4; }
 .field-error a { color: var(--red); font-weight: 600; text-decoration: underline; }
 .input.invalid, .input-suffix.invalid, .input-prefix.invalid, .code-input.invalid { border-color: var(--red) !important; box-shadow: 0 0 0 3px var(--red-bg); }
+
+/* Time picker */
+.time-btn { text-align: left; cursor: pointer; font: inherit; }
+.time-btn:disabled { cursor: default; opacity: .6; }
+.time-pop { position: fixed; z-index: 1000; width: 264px; background: #fff; border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: 0 18px 40px -12px rgba(10, 20, 16, .28); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.time-pop button { border: 1px solid var(--border); background: #fff; border-radius: 9px; padding: 8px 0; font: inherit; font-size: 15px; cursor: pointer; color: inherit; }
+.time-pop button:hover { border-color: var(--primary); }
+.time-pop button.on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+.time-hours { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.time-mins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+.time-ampm { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
+.time-pop button.done { background: var(--primary-softer); border-color: transparent; color: var(--primary); font-weight: 600; }

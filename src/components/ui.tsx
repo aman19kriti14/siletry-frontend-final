@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Inbox as InboxIcon } from 'lucide-react';
 import type { AppointmentStatus, BookedBy, ConversationState } from '../api/types';
@@ -146,29 +146,96 @@ export function statusAccent(status: AppointmentStatus, emergency: boolean): str
   }
 }
 
-const TIME_STEP_MIN = 15;
+const MINUTES = ['00', '15', '30', '45'];
+const HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
-function timeLabel(hhmm: string) {
-  const [h, m] = hhmm.split(':').map(Number);
-  const ap = h < 12 ? 'am' : 'pm';
-  const h12 = h % 12 === 0 ? 12 : h % 12;
-  return `${h12}:${String(m).padStart(2, '0')} ${ap}`;
+function parseTime(v: string) {
+  const [hh, mm] = (v || '09:00').slice(0, 5).split(':').map(Number);
+  return { h12: hh % 12 === 0 ? 12 : hh % 12, m: String(mm).padStart(2, '0'), pm: hh >= 12 };
 }
 
-const TIME_OPTIONS = Array.from({ length: (24 * 60) / TIME_STEP_MIN }, (_, i) => {
-  const mins = i * TIME_STEP_MIN;
-  return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
-});
+function toValue(h12: number, m: string, pm: boolean) {
+  const h = (h12 % 12) + (pm ? 12 : 0);
+  return `${String(h).padStart(2, '0')}:${m}`;
+}
 
-/** Time picker in 15-minute steps ("9:30 am"), instead of the browser's minute-by-minute one. Value is "HH:mm". */
+/** "9:30 am" */
+export function timeLabel(v: string) {
+  const t = parseTime(v);
+  return `${t.h12}:${t.m} ${t.pm ? 'pm' : 'am'}`;
+}
+
+/**
+ * Time picker: hour, then :00/:15/:30/:45, then am/pm. No long lists.
+ * Value is "HH:mm" (24-hour).
+ */
 export function TimeSelect({ value, onChange, disabled, style }: {
   value: string; onChange: (v: string) => void; disabled?: boolean; style?: React.CSSProperties;
 }) {
-  const v = (value || '').slice(0, 5);
-  const options = v && !TIME_OPTIONS.includes(v) ? [...TIME_OPTIONS, v].sort() : TIME_OPTIONS;
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<{ top: number; left: number }>({ top: 0, left: 0 });
+  const btn = useRef<HTMLButtonElement>(null);
+  const pop = useRef<HTMLDivElement>(null);
+  const t = parseTime(value);
+  const minute = MINUTES.includes(t.m) ? t.m : t.m; // an odd saved minute still shows as-is
+
+  const place = () => {
+    const r = btn.current?.getBoundingClientRect();
+    if (!r) return;
+    const w = 264, h = 250;
+    const left = Math.min(r.left, window.innerWidth - w - 12);
+    const top = r.bottom + 6 + h > window.innerHeight ? Math.max(12, r.top - h - 6) : r.bottom + 6;
+    setPos({ top, left });
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    place();
+    const close = (e: MouseEvent) => {
+      if (!pop.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const move = () => place();
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', key);
+    window.addEventListener('scroll', move, true);
+    window.addEventListener('resize', move);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', key);
+      window.removeEventListener('scroll', move, true);
+      window.removeEventListener('resize', move);
+    };
+  }, [open]);
+
+  const set = (h12: number, m: string, pm: boolean) => onChange(toValue(h12, m, pm));
+
   return (
-    <select className="select" style={{ width: 130, ...style }} disabled={disabled} value={v} onChange={(e) => onChange(e.target.value)}>
-      {options.map((t) => <option key={t} value={t}>{timeLabel(t)}</option>)}
-    </select>
+    <>
+      <button type="button" ref={btn} className="select time-btn" style={{ width: 130, ...style }} disabled={disabled}
+        onClick={() => setOpen((o) => !o)}>
+        {value ? timeLabel(value) : 'Set time'}
+      </button>
+      {open && createPortal(
+        <div ref={pop} className="time-pop" style={{ top: pos.top, left: pos.left }}>
+          <div className="time-hours">
+            {HOURS.map((h) => (
+              <button type="button" key={h} className={h === t.h12 ? 'on' : ''} onClick={() => set(h, minute, t.pm)}>{h}</button>
+            ))}
+          </div>
+          <div className="time-mins">
+            {MINUTES.map((m) => (
+              <button type="button" key={m} className={m === t.m ? 'on' : ''} onClick={() => set(t.h12, m, t.pm)}>:{m}</button>
+            ))}
+          </div>
+          <div className="time-ampm">
+            <button type="button" className={!t.pm ? 'on' : ''} onClick={() => set(t.h12, minute, false)}>am</button>
+            <button type="button" className={t.pm ? 'on' : ''} onClick={() => set(t.h12, minute, true)}>pm</button>
+            <button type="button" className="done" onClick={() => setOpen(false)}>Done</button>
+          </div>
+        </div>,
+        document.body,
+      )}
+    </>
   );
 }
