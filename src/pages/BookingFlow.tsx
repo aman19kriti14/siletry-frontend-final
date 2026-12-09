@@ -126,8 +126,8 @@ function NewQrModal({ onClose, onDone }: { onClose: () => void; onDone: () => vo
             <button className={`chip ${type === 'CHECKIN' ? 'on' : ''}`} onClick={() => setType('CHECKIN')}>Check in at the desk</button>
           </div>
         </div>
-        <div className="field"><label>Where it goes</label><input className="input" placeholder="Pharmacy counter next door" value={label} onChange={(e) => setLabel(e.target.value)} /></div>
-        <div className="field"><label>Short code (optional)</label><input className="input" placeholder="PHARMACY" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} /></div>
+        <div className="field"><label>Where it goes</label><input className="input" value={label} onChange={(e) => setLabel(e.target.value)} /></div>
+        <div className="field"><label>Short code (optional)</label><input className="input" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} /></div>
         {type === 'BOOKING' && (
           <div className="field">
             <label>Send straight to a doctor (optional)</label>

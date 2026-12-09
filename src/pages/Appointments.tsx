@@ -244,7 +244,7 @@ function DelayModal({ doctors, onClose }: { doctors: Doctor[]; onClose: () => vo
         </div>
         <div className="field">
           <label>Add a note (optional)</label>
-          <input className="input" placeholder="Stuck in an emergency at the hospital" value={note} onChange={(e) => setNote(e.target.value)} />
+          <input className="input" value={note} onChange={(e) => setNote(e.target.value)} />
         </div>
         <div className="wa-preview">
           <div className="bubble out">

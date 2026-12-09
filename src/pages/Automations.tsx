@@ -60,7 +60,7 @@ export default function Automations() {
         </div>
         <div className="setting-row" style={{ flexWrap: 'wrap' }}>
           <div className="txt"><b>Google review link</b><span>Used for review requests after visits (coming soon).</span></div>
-          <input className="input" style={{ width: 320 }} disabled={!owner} placeholder="https://g.page/r/..." value={review} onChange={(e) => setReview(e.target.value)} />
+          <input className="input" style={{ width: 320 }} disabled={!owner} value={review} onChange={(e) => setReview(e.target.value)} />
           <button className="btn btn-outline btn-sm" disabled={!owner || review === (data.googleReviewLink ?? '')} onClick={() => patch({ googleReviewLink: review })}>Save</button>
         </div>
       </div>

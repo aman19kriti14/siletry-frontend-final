@@ -202,7 +202,7 @@ function FollowUpModal({ patientId, onClose, onDone }: { patientId: number; onCl
     <Modal title="Add a follow-up" onClose={onClose}
       footer={<><button className="btn btn-plain" onClick={onClose}>Cancel</button><button className="btn btn-primary" disabled={saving || !title.trim()} onClick={submit}>Add</button></>}>
       <div className="col gap-16">
-        <div className="field"><label>What for</label><input className="input" placeholder="BP review" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
+        <div className="field"><label>What for</label><input className="input" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
         <div className="field">
           <label>Due</label>
           <div className="chip-group mb-16">

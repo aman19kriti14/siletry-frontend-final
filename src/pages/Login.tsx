@@ -17,11 +17,14 @@ export default function Login() {
   const [show, setShow] = useState(false);
   const [remember, setRemember] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState('');
 
   const done = (r: AuthResponse) => nav(r.clinic.live ? '/' : '/setup', { replace: true });
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!identifier.trim() || !password) return setProblem('Enter your email or mobile and password.');
+    setProblem('');
     setBusy(true);
     try {
       done(await login(identifier, password, remember));
@@ -37,13 +40,12 @@ export default function Login() {
       <div className="col gap-20">
         <div>
           <h1 className="auth2-title">Sign in to your clinic</h1>
-          <p className="auth2-sub">Use the email or mobile number you registered with.</p>
         </div>
-        <form className="col gap-20" onSubmit={submit}>
+        <form className="col gap-20" onSubmit={submit} noValidate>
           <div className="field">
             <label>Email or mobile</label>
-            <input className="input input-lg" required autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="anitha@nandiniclinic.in" autoComplete="username" />
+            <input className="input input-lg" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)}
+              autoComplete="username" />
           </div>
           <div className="field">
             <div className="row">
@@ -51,7 +53,7 @@ export default function Login() {
               <Link className="link-btn right" to={`/forgot-password${identifier ? `?id=${encodeURIComponent(identifier)}` : ''}`}>Forgot password?</Link>
             </div>
             <div className="input-suffix">
-              <input type={show ? 'text' : 'password'} required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+              <input type={show ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
               <button type="button" onClick={() => setShow((s) => !s)}>{show ? 'Hide' : 'Show'}</button>
             </div>
           </div>
@@ -59,6 +61,7 @@ export default function Login() {
             <input type="checkbox" className="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
             Keep me signed in on this computer for 30 days
           </label>
+          {problem && <div className="banner warn">{problem}</div>}
           <button className="btn btn-primary btn-xl" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         </form>
         {SHOW_SSO && (

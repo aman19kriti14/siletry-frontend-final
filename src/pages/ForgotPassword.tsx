@@ -25,6 +25,8 @@ export default function ForgotPassword() {
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!identifier.trim()) return setProblem('Enter your email or mobile.');
+    setProblem('');
     setBusy(true);
     try {
       const t = await forgotPassword(identifier.trim());
@@ -72,21 +74,21 @@ export default function ForgotPassword() {
   return (
     <AuthShell topRight={<><span className="muted">Remembered it?</span><Link className="btn btn-outline" to="/login">Sign in</Link></>}>
       {!ticket ? (
-        <form className="col gap-20" onSubmit={send}>
+        <form className="col gap-20" onSubmit={send} noValidate>
           <Link className="link-btn" style={{ alignSelf: 'flex-start' }} to="/login"><ArrowLeft size={16} /> Back to sign in</Link>
           <div>
             <h1 className="auth2-title">Reset your password</h1>
-            <p className="auth2-sub">Enter the email or mobile number you signed up with. We'll email you a code.</p>
           </div>
           <div className="field">
             <label>Email or mobile</label>
-            <input className="input input-lg" required autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="anitha@nandiniclinic.in" autoComplete="username" />
+            <input className="input input-lg" autoFocus value={identifier} onChange={(e) => setIdentifier(e.target.value)}
+              autoComplete="username" />
           </div>
+          {problem && <div className="banner warn">{problem}</div>}
           <button className="btn btn-primary btn-xl" disabled={busy}>{busy ? 'Sending code…' : 'Send code'}</button>
         </form>
       ) : (
-        <form className="col gap-20" onSubmit={save}>
+        <form className="col gap-20" onSubmit={save} noValidate>
           <button type="button" className="link-btn" style={{ alignSelf: 'flex-start' }} onClick={() => setTicket(null)}><ArrowLeft size={16} /> Back</button>
           <CodeSentHeading ticket={ticket} />
           <TestCodeBanner code={ticket.devCode} />
@@ -97,7 +99,7 @@ export default function ForgotPassword() {
           <div className="field">
             <label>New password</label>
             <div className="input-suffix">
-              <input type={show ? 'text' : 'password'} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" placeholder="At least 8 characters" />
+              <input type={show ? 'text' : 'password'} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" />
               <button type="button" onClick={() => setShow((s) => !s)}>{show ? 'Hide' : 'Show'}</button>
             </div>
           </div>

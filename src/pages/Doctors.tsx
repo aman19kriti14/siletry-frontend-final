@@ -218,7 +218,7 @@ function LeaveEditor({ doctor, onChanged }: { doctor: Doctor; onChanged: () => v
       <div className="grid-3" style={{ gridTemplateColumns: '1fr 1fr 1.2fr auto', alignItems: 'end' }}>
         <div className="field"><label>From</label><input className="input" type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} /></div>
         <div className="field"><label>To</label><input className="input" type="datetime-local" value={to} onChange={(e) => setTo(e.target.value)} /></div>
-        <div className="field"><label>Reason</label><input className="input" placeholder="Conference" value={reason} onChange={(e) => setReason(e.target.value)} /></div>
+        <div className="field"><label>Reason</label><input className="input" value={reason} onChange={(e) => setReason(e.target.value)} /></div>
         <button className="btn btn-primary" onClick={add}>Block time</button>
       </div>
       <p className="muted mt-12" style={{ fontSize: 13.5 }}>Patients already booked in this time aren't cancelled automatically. Check Appointments and move them.</p>
@@ -267,7 +267,7 @@ function RulesEditor({ doctor, onSaved }: { doctor: Doctor; onSaved: () => void 
       <div className="setting-row">
         <div className="txt"><b>WhatsApp bookings per day</b><span>Keep some slots for walk-ins and staff bookings. Leave empty for no limit.</span></div>
         <input className="input" style={{ width: 160 }} type="number" min={1} value={r.maxBotBookingsPerDay ?? ''}
-          onChange={(e) => setR({ ...r, maxBotBookingsPerDay: e.target.value ? Number(e.target.value) : null })} placeholder="No limit" />
+          onChange={(e) => setR({ ...r, maxBotBookingsPerDay: e.target.value ? Number(e.target.value) : null })} />
       </div>
       <button className="btn btn-primary mt-16" onClick={save}>Save rules</button>
     </div>
@@ -317,13 +317,13 @@ function DoctorModal({ existing, onClose, onDone }: { existing?: Doctor; onClose
       }
     >
       <div className="grid-2">
-        <div className="field"><label>Full name</label><input className="input" placeholder="Dr. Priya Shetty" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
-        <div className="field"><label>Speciality</label><input className="input" placeholder="Dermatology" value={f.speciality} onChange={(e) => setF({ ...f, speciality: e.target.value })} /></div>
-        <div className="field"><label>Registration number</label><input className="input" placeholder="KMC 00000" value={f.registrationNo} onChange={(e) => setF({ ...f, registrationNo: e.target.value })} /></div>
-        <div className="field"><label>Consultation fee</label><div className="input-prefix"><span>₹</span><input placeholder="500" type="number" value={f.fee} onChange={(e) => setF({ ...f, fee: e.target.value })} /></div></div>
+        <div className="field"><label>Full name</label><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
+        <div className="field"><label>Speciality</label><input className="input" value={f.speciality} onChange={(e) => setF({ ...f, speciality: e.target.value })} /></div>
+        <div className="field"><label>Registration number</label><input className="input" value={f.registrationNo} onChange={(e) => setF({ ...f, registrationNo: e.target.value })} /></div>
+        <div className="field"><label>Consultation fee</label><div className="input-prefix"><span>₹</span><input type="number" value={f.fee} onChange={(e) => setF({ ...f, fee: e.target.value })} /></div></div>
         <div className="field">
           <label>Mobile (for alerts)</label>
-          <div className="input-prefix"><span>+91</span><input placeholder="98450 00000" value={f.alertMobile} onChange={(e) => setF({ ...f, alertMobile: e.target.value })} /></div>
+          <div className="input-prefix"><span>+91</span><input value={f.alertMobile} onChange={(e) => setF({ ...f, alertMobile: e.target.value })} /></div>
         </div>
         <div className="field">
           <label>Slot length</label>

@@ -165,7 +165,7 @@ export default function BookVisitModal({
             </div>
             <div className="field">
               <label>Reason</label>
-              <input className="input" list="reasons" value={reason} placeholder="e.g. Fever, 3 days" onChange={(e) => setReason(e.target.value)} disabled={!!reschedule} />
+              <input className="input" list="reasons" value={reason} onChange={(e) => setReason(e.target.value)} disabled={!!reschedule} />
               <datalist id="reasons">{COMMON_REASONS.map((r) => <option key={r} value={r} />)}</datalist>
             </div>
             <div className="field">
@@ -253,7 +253,7 @@ export default function BookVisitModal({
           {!reschedule && (
             <div className="field">
               <label>Note for the front desk</label>
-              <input className="input" placeholder="Bring last blood report" value={note} onChange={(e) => setNote(e.target.value)} />
+              <input className="input" value={note} onChange={(e) => setNote(e.target.value)} />
             </div>
           )}
           {sendConfirmation && (
@@ -318,10 +318,10 @@ function PatientPicker({
         </>
       ) : (
         <div className="grid-2">
-          <input className="input" placeholder="Full name" value={newPatient.name} onChange={(e) => setNewPatient({ ...newPatient, name: e.target.value })} />
+          <input className="input" value={newPatient.name} onChange={(e) => setNewPatient({ ...newPatient, name: e.target.value })} />
           <div className="input-prefix">
             <span>+91</span>
-            <input placeholder="98450 00000" value={newPatient.phone} onChange={(e) => setNewPatient({ ...newPatient, phone: e.target.value })} />
+            <input value={newPatient.phone} onChange={(e) => setNewPatient({ ...newPatient, phone: e.target.value })} />
           </div>
         </div>
       )}

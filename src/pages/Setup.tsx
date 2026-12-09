@@ -234,10 +234,10 @@ export default function Setup() {
                 </div>
                 <div className="field"><label>City</label><input className="input input-lg" value={clinic.city} onChange={(e) => setClinic({ ...clinic, city: e.target.value })} /></div>
               </div>
-              <div className="field"><label>Address</label><input className="input input-lg" placeholder="42, 11th Main, Jayanagar 4th Block, 560011" value={clinic.address} onChange={(e) => setClinic({ ...clinic, address: e.target.value })} /></div>
+              <div className="field"><label>Address</label><input className="input input-lg" value={clinic.address} onChange={(e) => setClinic({ ...clinic, address: e.target.value })} /></div>
               <div className="field">
                 <label>Landmark</label>
-                <input className="input input-lg" placeholder="Above Apollo Pharmacy" value={clinic.landmark} onChange={(e) => setClinic({ ...clinic, landmark: e.target.value })} />
+                <input className="input input-lg" value={clinic.landmark} onChange={(e) => setClinic({ ...clinic, landmark: e.target.value })} />
               </div>
               <div className="field">
                 <label>Languages Siletry should reply in</label>
@@ -264,9 +264,9 @@ export default function Setup() {
                 <div className="doc-row head"><span>Name</span><span>Speciality</span><span>Fee (₹)</span><span>Slot</span><span /></div>
                 {doctors.map((d, i) => (
                   <div key={i} className="doc-row">
-                    <input className="input" placeholder="Dr. Anitha Rao" value={d.name} onChange={(e) => setDoctors(doctors.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
-                    <input className="input" placeholder="General physician" value={d.speciality ?? ''} onChange={(e) => setDoctors(doctors.map((x, j) => (j === i ? { ...x, speciality: e.target.value } : x)))} />
-                    <input className="input" type="number" min={0} placeholder="400" value={d.fee ?? ''} onChange={(e) => setDoctors(doctors.map((x, j) => (j === i ? { ...x, fee: e.target.value ? Number(e.target.value) : undefined } : x)))} />
+                    <input className="input" value={d.name} onChange={(e) => setDoctors(doctors.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
+                    <input className="input" value={d.speciality ?? ''} onChange={(e) => setDoctors(doctors.map((x, j) => (j === i ? { ...x, speciality: e.target.value } : x)))} />
+                    <input className="input" type="number" min={0} value={d.fee ?? ''} onChange={(e) => setDoctors(doctors.map((x, j) => (j === i ? { ...x, fee: e.target.value ? Number(e.target.value) : undefined } : x)))} />
                     <select className="select" value={d.slotMinutes ?? 15} onChange={(e) => setDoctors(doctors.map((x, j) => (j === i ? { ...x, slotMinutes: Number(e.target.value) } : x)))}>
                       {[10, 15, 20, 30].map((m) => <option key={m} value={m}>{m} min</option>)}
                     </select>
@@ -308,7 +308,7 @@ export default function Setup() {
                 <>
                   <div className="field">
                     <label>Clinic WhatsApp number</label>
-                    <div className="input-prefix lg"><span>+91</span><input value={wa.number} onChange={(e) => setWa({ ...wa, number: e.target.value })} placeholder="80 4718 2200" /></div>
+                    <div className="input-prefix lg"><span>+91</span><input value={wa.number} onChange={(e) => setWa({ ...wa, number: e.target.value })} /></div>
                   </div>
                   <div className="checklist">
                     {[

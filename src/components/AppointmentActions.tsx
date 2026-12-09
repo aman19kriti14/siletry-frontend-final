@@ -89,7 +89,7 @@ export function CancelModal({ row, onClose, onDone }: { row: { id: number; patie
     >
       <div className="field">
         <label>Reason (optional)</label>
-        <input className="input" placeholder="Doctor unavailable" value={reason} onChange={(e) => setReason(e.target.value)} />
+        <input className="input" value={reason} onChange={(e) => setReason(e.target.value)} />
       </div>
       <div className="setting-row mt-12">
         <div className="txt"><b>Tell the patient on WhatsApp</b><span>They can reply to book another time</span></div>

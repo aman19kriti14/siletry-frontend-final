@@ -258,11 +258,11 @@ function WalkInModal({ onClose, onDone }: { onClose: () => void; onDone: () => v
       <div className="col gap-16">
         <div className="field">
           <label>Patient name</label>
-          <input className="input input-lg" value={name} onChange={(e) => onName(e.target.value)} placeholder="Ramesh Kumar" autoComplete="off" />
+          <input className="input input-lg" value={name} onChange={(e) => onName(e.target.value)} autoComplete="off" />
         </div>
         <div className="field">
           <label>Mobile number <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label>
-          <div className="input-prefix"><span>+91</span><input inputMode="numeric" value={phone} onChange={(e) => onPhone(e.target.value)} placeholder="98765 43210" autoComplete="off" /></div>
+          <div className="input-prefix"><span>+91</span><input inputMode="numeric" value={phone} onChange={(e) => onPhone(e.target.value)} autoComplete="off" /></div>
         </div>
         {!picked && matches.length > 0 && (
           <div className="match-list">
@@ -284,7 +284,7 @@ function WalkInModal({ onClose, onDone }: { onClose: () => void; onDone: () => v
             </div>
           </div>
         )}
-        <div className="field"><label>Problem <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label><input className="input" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Fever" /></div>
+        <div className="field"><label>Problem <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label><input className="input" value={reason} onChange={(e) => setReason(e.target.value)} /></div>
         <div className="setting-row">
           <div className="txt"><b>Emergency</b><span>Goes to the front of the queue</span></div>
           <Toggle checked={emergency} onChange={setEmergency} />

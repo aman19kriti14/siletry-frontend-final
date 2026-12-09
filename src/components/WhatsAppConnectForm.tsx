@@ -51,12 +51,12 @@ export default function WhatsAppConnectForm({ endpoint, onConnected }: { endpoin
         They're checked with Meta and stored encrypted.
       </p>
       <div className="grid-2">
-        <div className="field"><label>Phone number ID</label><input className="input" value={f.phoneNumberId} onChange={set('phoneNumberId')} placeholder="1234567890123456" /></div>
-        <div className="field"><label>WhatsApp Business Account ID</label><input className="input" value={f.businessAccountId} onChange={set('businessAccountId')} placeholder="9876543210987654" /></div>
+        <div className="field"><label>Phone number ID</label><input className="input" value={f.phoneNumberId} onChange={set('phoneNumberId')} /></div>
+        <div className="field"><label>WhatsApp Business Account ID</label><input className="input" value={f.businessAccountId} onChange={set('businessAccountId')} /></div>
       </div>
       <div className="field">
         <label>Permanent access token</label>
-        <input className="input" type="password" value={f.accessToken} onChange={set('accessToken')} placeholder="EAAG…" autoComplete="off" />
+        <input className="input" type="password" value={f.accessToken} onChange={set('accessToken')} autoComplete="off" />
       </div>
       <div className="grid-2">
         <div className="field">
@@ -65,7 +65,7 @@ export default function WhatsAppConnectForm({ endpoint, onConnected }: { endpoin
         </div>
         <div className="field">
           <label>Two-step PIN <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label>
-          <input className="input" inputMode="numeric" maxLength={6} value={f.pin} onChange={set('pin')} placeholder="6 digits, registers the number" />
+          <input className="input" inputMode="numeric" maxLength={6} value={f.pin} onChange={set('pin')} />
         </div>
       </div>
       <button className="btn btn-primary" style={{ alignSelf: 'flex-start' }} disabled={busy || !f.phoneNumberId || !f.businessAccountId || !f.accessToken} onClick={submit}>

@@ -194,8 +194,8 @@ function PasswordCard() {
     <div className="card card-pad">
       <h3 style={{ fontSize: 18 }}>{data.hasPassword ? 'Change password' : 'Set a password'}</h3>
       <div className="col gap-12 mt-12">
-        {data.hasPassword && <input className="input" type="password" placeholder="Current password" value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" />}
-        <input className="input" type="password" placeholder="New password (8+ characters)" value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" />
+        {data.hasPassword && <input className="input" type="password" value={current} onChange={(e) => setCurrent(e.target.value)} autoComplete="current-password" />}
+        <input className="input" type="password" value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" />
         <button className="btn btn-primary" style={{ alignSelf: 'flex-start' }} disabled={next.length < 8} onClick={save}>Save password</button>
       </div>
     </div>
