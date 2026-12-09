@@ -56,7 +56,6 @@ export default function QueuePanel({ onChanged }: { onChanged: () => void }) {
     <>
       <div className="row mb-16">
         <h3 style={{ fontSize: 18 }}>Lobby queue</h3>
-        <span className="muted" style={{ fontSize: 13.5 }}>Tap Call next when you call a name. Patients get told on WhatsApp.</span>
         <button className="btn btn-primary right" onClick={() => setWalkIn(true)}><UserPlus /> Give token</button>
       </div>
       {queues.length === 0 ? (
@@ -248,7 +247,6 @@ function WalkInModal({ onClose, onDone }: { onClose: () => void; onDone: () => v
   return (
     <Modal
       title="Give a token"
-      sub="For patients at the desk. Only the name and doctor are needed."
       onClose={onClose}
       footer={
         <>
@@ -265,11 +263,9 @@ function WalkInModal({ onClose, onDone }: { onClose: () => void; onDone: () => v
         <div className="field">
           <label>Mobile number <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label>
           <div className="input-prefix"><span>+91</span><input inputMode="numeric" value={phone} onChange={(e) => onPhone(e.target.value)} placeholder="98765 43210" autoComplete="off" /></div>
-          <div className="muted" style={{ fontSize: 13 }}>Leave empty if they have no phone. With a number they get the token on WhatsApp.</div>
         </div>
         {!picked && matches.length > 0 && (
           <div className="match-list">
-            <div className="muted" style={{ fontSize: 13 }}>Already registered? Tap to use their record:</div>
             {matches.map((p) => (
               <button key={p.id} type="button" className="match" onClick={() => pick(p)}>
                 <b>{p.name}</b><span className="muted">{p.phone}</span>

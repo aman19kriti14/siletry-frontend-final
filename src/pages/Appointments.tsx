@@ -219,7 +219,6 @@ function DelayModal({ doctors, onClose }: { doctors: Doctor[]; onClose: () => vo
   return (
     <Modal
       title="Announce a delay"
-      sub="Everyone waiting or still due today for this doctor gets a WhatsApp message."
       onClose={onClose}
       footer={
         <>

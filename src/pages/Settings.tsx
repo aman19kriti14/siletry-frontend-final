@@ -46,7 +46,7 @@ export default function Settings() {
   return (
     <>
       <div className="page-head">
-        <div><h1>Settings</h1><div className="sub">Clinic details and who can log in.</div></div>
+        <div><h1>Settings</h1></div>
       </div>
 
       <div className="overview-grid">
@@ -60,7 +60,6 @@ export default function Settings() {
             <div className="field" style={{ gridColumn: '1 / -1' }}>
               <label>Address</label>
               <textarea className="textarea" disabled={!owner} value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} />
-              <span className="hint">Siletry shares this when patients ask for directions.</span>
             </div>
           </div>
           {owner && <button className="btn btn-primary mt-16" onClick={save}>Save</button>}
@@ -124,9 +123,9 @@ function StaffPasswordModal({ staff, onClose }: { staff: User; onClose: () => vo
     }
   };
   return (
-    <Modal title={`New password for ${staff.name}`} sub="For team members who forgot theirs." onClose={onClose}
+    <Modal title={`New password for ${staff.name}`} onClose={onClose}
       footer={<><button className="btn btn-plain" onClick={onClose}>Cancel</button><button className="btn btn-primary" disabled={saving || pw.length < 8} onClick={save}>Set password</button></>}>
-      <div className="field"><label>New password</label><input className="input" value={pw} onChange={(e) => setPw(e.target.value)} /><span className="hint">At least 8 characters</span></div>
+      <div className="field"><label>New password</label><input className="input" value={pw} onChange={(e) => setPw(e.target.value)} /></div>
     </Modal>
   );
 }
@@ -149,9 +148,9 @@ function StaffModal({ onClose, onDone }: { onClose: () => void; onDone: () => vo
       footer={<><button className="btn btn-plain" onClick={onClose}>Cancel</button><button className="btn btn-primary" disabled={!f.name || !f.email || f.password.length < 8} onClick={submit}>Create login</button></>}>
       <div className="grid-2">
         <div className="field"><label>Name</label><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
-        <div className="field"><label>Mobile</label><input className="input" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /><span className="hint">Lets them send NEXT on WhatsApp</span></div>
+        <div className="field"><label>Mobile</label><input className="input" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
         <div className="field"><label>Email</label><input className="input" type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
-        <div className="field"><label>Temporary password</label><input className="input" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /><span className="hint">At least 8 characters</span></div>
+        <div className="field"><label>Temporary password</label><input className="input" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>
         <div className="field">
           <label>Role</label>
           <select className="select" value={f.role} onChange={(e) => setF({ ...f, role: e.target.value as Role })}>

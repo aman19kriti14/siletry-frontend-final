@@ -127,7 +127,6 @@ export default function BookVisitModal({
     <Modal
       wide
       title={reschedule ? 'Reschedule visit' : 'Book a visit'}
-      sub="Slots come from the live clinic calendar. Held slots are being offered to another patient on WhatsApp right now."
       onClose={onClose}
       footer={
         <>

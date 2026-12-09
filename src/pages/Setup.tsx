@@ -219,12 +219,11 @@ export default function Setup() {
 
         <main className="setup-main">
           {step === 1 && (
-            <StepFrame n={1} title="Tell us about the clinic" sub="Siletry uses these details when patients ask where you are, what you charge and when you open."
+            <StepFrame n={1} title="Tell us about the clinic"
               footer={<button className="btn btn-primary btn-lg" disabled={saving || !clinic.name.trim()} onClick={() => save('clinic', clinic, 2)}>Continue</button>}>
               <div className="field">
                 <label>Clinic name</label>
                 <input className="input input-lg" value={clinic.name} onChange={(e) => setClinic({ ...clinic, name: e.target.value })} />
-                <span className="hint">Patients see this in every message.</span>
               </div>
               <div className="grid-2">
                 <div className="field">
@@ -239,7 +238,6 @@ export default function Setup() {
               <div className="field">
                 <label>Landmark</label>
                 <input className="input input-lg" placeholder="Above Apollo Pharmacy" value={clinic.landmark} onChange={(e) => setClinic({ ...clinic, landmark: e.target.value })} />
-                <span className="hint">Added to every confirmation so patients find you.</span>
               </div>
               <div className="field">
                 <label>Languages Siletry should reply in</label>
@@ -253,13 +251,12 @@ export default function Setup() {
                     );
                   })}
                 </div>
-                <span className="hint">Siletry replies in English or Hindi, matching how the patient writes (Hindi in English letters counts too). The first language you pick is used for walk-ins who haven't messaged yet. Kannada, Tamil and Telugu replies are coming.</span>
               </div>
             </StepFrame>
           )}
 
           {step === 2 && (
-            <StepFrame n={2} title="Add your doctors" sub="Siletry only offers slots inside these hours. Existing bookings and leave are always respected."
+            <StepFrame n={2} title="Add your doctors"
               back={() => setStep(1)}
               footer={<button className="btn btn-primary btn-lg" disabled={saving || activeDoctors.length === 0 || days.length === 0 || (!morning && !evening)}
                 onClick={() => save('doctors', { doctors: activeDoctors.map((d) => ({ ...d, fee: d.fee ?? 0 })), days, morning, evening }, 3)}>Continue</button>}>
@@ -293,12 +290,11 @@ export default function Setup() {
                 <HoursCard icon={<Sunrise color="#c0763a" />} label="Morning" value={morning} fallback={{ start: '09:30', end: '13:00' }} onChange={setMorning} />
                 <HoursCard icon={<Sunset color="#1A6650" />} label="Evening" value={evening} fallback={{ start: '16:30', end: '20:00' }} onChange={setEvening} />
               </div>
-              <span className="hint">You can set different hours per doctor, and add leave, later in Doctors & hours.</span>
             </StepFrame>
           )}
 
           {step === 3 && (
-            <StepFrame n={3} title="Connect your WhatsApp number" sub="Keep the number patients already message. You log in with Meta once; nothing changes for patients."
+            <StepFrame n={3} title="Connect your WhatsApp number"
               back={() => setStep(2)}
               skip={() => save('whatsapp', { choice: wa.choice, number: '' }, 4)}
               footer={<button className="btn btn-primary btn-lg" disabled={saving} onClick={() => save('whatsapp', wa, 4)}>Continue</button>}>
@@ -357,7 +353,7 @@ export default function Setup() {
           )}
 
           {step === 4 && (
-            <StepFrame n={4} title="Choose what Siletry handles" sub="Two rules stay on for safety. You can change the rest any time under Automations."
+            <StepFrame n={4} title="Choose what Siletry handles"
               back={() => setStep(3)}
               skip={() => setStep(5)}
               footer={<button className="btn btn-primary btn-lg" disabled={saving} onClick={() => save('automations', auto, 5)}>Continue</button>}>
@@ -373,7 +369,7 @@ export default function Setup() {
           )}
 
           {step === 5 && (
-            <StepFrame n={5} title="Check and go live" sub="Send yourself a test first. You can pause Siletry at any time from the console."
+            <StepFrame n={5} title="Check and go live"
               back={() => setStep(4)}
               footer={<button className="btn btn-primary btn-lg" disabled={saving} onClick={goLive}>Go live</button>}>
               <div className="summary">
@@ -420,13 +416,13 @@ export default function Setup() {
 }
 
 function StepFrame({ n, title, sub, children, footer, back, skip }: {
-  n: number; title: string; sub: string; children: ReactNode; footer: ReactNode; back?: () => void; skip?: () => void;
+  n: number; title: string; sub?: string; children: ReactNode; footer: ReactNode; back?: () => void; skip?: () => void;
 }) {
   return (
     <div className="setup-frame">
       <div className="step-kicker">Step {n} · {STEPS[n - 1].title}</div>
       <h1 style={{ fontSize: 32 }}>{title}</h1>
-      <p className="auth2-sub" style={{ marginBottom: 26 }}>{sub}</p>
+      {sub ? <p className="auth2-sub" style={{ marginBottom: 26 }}>{sub}</p> : <div style={{ marginBottom: 22 }} />}
       <div className="card setup-card">{children}</div>
       <div className="row mt-24">
         {back && <button className="btn btn-plain btn-lg" style={{ background: '#fff' }} onClick={back}>Back</button>}

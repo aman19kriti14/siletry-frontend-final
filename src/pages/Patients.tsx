@@ -28,7 +28,7 @@ export default function Patients() {
       <div className="page-head">
         <div>
           <h1>Patients</h1>
-          <div className="sub">{data ? `${data.total} patients` : ' '} · everyone who has messaged or visited the clinic.</div>
+          <div className="sub">{data ? `${data.total} patients` : ' '}</div>
         </div>
         <div className="actions">
           <button className="btn btn-primary" onClick={() => setAdding(true)}><UserPlus /> Add patient</button>

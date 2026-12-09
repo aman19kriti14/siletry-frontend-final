@@ -38,7 +38,6 @@ export default function Templates() {
       <div className="page-head">
         <div>
           <h1>Message templates</h1>
-          <div className="sub">WhatsApp only lets Siletry message a patient first (reminders, follow-ups, queue updates for walk-ins) with wording Meta has approved. Replies within 24 hours don't need one.</div>
         </div>
         {clinic?.apiConnected && user?.role === 'OWNER' && (
           <div className="actions">

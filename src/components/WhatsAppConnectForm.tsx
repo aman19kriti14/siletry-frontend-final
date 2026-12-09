@@ -57,7 +57,6 @@ export default function WhatsAppConnectForm({ endpoint, onConnected }: { endpoin
       <div className="field">
         <label>Permanent access token</label>
         <input className="input" type="password" value={f.accessToken} onChange={set('accessToken')} placeholder="EAAG…" autoComplete="off" />
-        <span className="hint">From a System User in the clinic's Business Settings, with whatsapp_business_messaging and whatsapp_business_management. Temporary tokens stop working after 24 hours.</span>
       </div>
       <div className="grid-2">
         <div className="field">

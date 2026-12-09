@@ -100,7 +100,6 @@ export default function Simulator() {
       <div className="page-head">
         <div>
           <h1>WhatsApp simulator</h1>
-          <div className="sub">Be a patient and see exactly what Siletry replies. It shows up in Inbox and Appointments, but nothing is sent on real WhatsApp, even if the clinic is connected.</div>
         </div>
       </div>
       <div className="sim-layout">

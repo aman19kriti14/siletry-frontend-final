@@ -27,7 +27,6 @@ export default function Doctors() {
       <div className="page-head">
         <div>
           <h1>Doctors & availability</h1>
-          <div className="sub">Who sees patients, and when. Siletry only ever offers slots inside these hours, minus leave and existing bookings.</div>
         </div>
         <div className="actions"><button className="btn btn-primary" onClick={() => setAdding(true)}><UserPlus /> Add doctor</button></div>
       </div>
@@ -181,9 +180,6 @@ function HoursEditor({ doctor, onSaved }: { doctor: Doctor; onSaved: () => void 
             </Fragment>
           ))}
         </div>
-        <div className="banner info mt-24" style={{ display: 'block', lineHeight: 1.5 }}>
-          Changes apply to new bookings. Patients already booked outside the new hours are listed for you to move; Siletry won't cancel them on its own.
-        </div>
       </div>
     </div>
   );
@@ -328,7 +324,6 @@ function DoctorModal({ existing, onClose, onDone }: { existing?: Doctor; onClose
         <div className="field">
           <label>Mobile (for alerts)</label>
           <div className="input-prefix"><span>+91</span><input placeholder="98450 00000" value={f.alertMobile} onChange={(e) => setF({ ...f, alertMobile: e.target.value })} /></div>
-          <span className="hint">Emergency escalations and the daily digest</span>
         </div>
         <div className="field">
           <label>Slot length</label>

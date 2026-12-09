@@ -17,7 +17,6 @@ export default function BookingFlow() {
       <div className="page-head">
         <div>
           <h1>Booking flow</h1>
-          <div className="sub">Patients scan, WhatsApp opens with a message ready, Siletry does the rest. Every code is tracked so you know where bookings come from.</div>
         </div>
         <div className="actions"><button className="btn btn-primary" onClick={() => setAdding(true)}><Plus /> New QR code</button></div>
       </div>
@@ -128,7 +127,7 @@ function NewQrModal({ onClose, onDone }: { onClose: () => void; onDone: () => vo
           </div>
         </div>
         <div className="field"><label>Where it goes</label><input className="input" placeholder="Pharmacy counter next door" value={label} onChange={(e) => setLabel(e.target.value)} /></div>
-        <div className="field"><label>Short code (optional)</label><input className="input" placeholder="PHARMACY" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} /><span className="hint">Used to track scans. Letters and numbers only.</span></div>
+        <div className="field"><label>Short code (optional)</label><input className="input" placeholder="PHARMACY" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} /></div>
         {type === 'BOOKING' && (
           <div className="field">
             <label>Send straight to a doctor (optional)</label>

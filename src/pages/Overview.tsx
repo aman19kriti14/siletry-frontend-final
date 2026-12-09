@@ -33,7 +33,6 @@ export default function Overview() {
       <div className="page-head">
         <div>
           <h1>Overview</h1>
-          <div className="sub">Everything Siletry handled on your WhatsApp line, and what still needs a human.</div>
         </div>
         <div className="actions">
           <button className="btn btn-outline" onClick={exportCsv}><Download /> Export</button>

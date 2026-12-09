@@ -31,7 +31,7 @@ export default function Automations() {
       <div className="page-head">
         <div>
           <h1>Automations</h1>
-          <div className="sub">What Siletry does on its own. {owner ? '' : 'Only the clinic owner can change these.'}</div>
+          {!owner && <div className="sub">Only the clinic owner can change these.</div>}
         </div>
       </div>
 

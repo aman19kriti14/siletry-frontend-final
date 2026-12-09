@@ -16,7 +16,6 @@ export default function Billing() {
       <div className="page-head">
         <div>
           <h1>Billing</h1>
-          <div className="sub">One plan, everything included.</div>
         </div>
       </div>
       <div className="overview-grid">

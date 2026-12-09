@@ -48,7 +48,6 @@ export default function WhatsAppNumbers() {
       <div className="page-head">
         <div>
           <h1>WhatsApp numbers</h1>
-          <div className="sub">Patients message your clinic's own number. Siletry answers on it through WhatsApp's official Cloud API.</div>
         </div>
       </div>
 
