@@ -71,7 +71,7 @@ export default function Setup() {
         setMorning(st.morning ? { start: hhmm(st.morning.start), end: hhmm(st.morning.end) } : null);
         setEvening(st.evening ? { start: hhmm(st.evening.start), end: hhmm(st.evening.end) } : null);
       }
-      setWa({ choice: st.whatsappNumberChoice || 'CURRENT', number: (st.whatsappNumber || '').replace(/^\+91\s?/, '') });
+      setWa({ choice: 'CURRENT', number: (st.whatsappNumber || '').replace(/^\+91\s?/, '') });
       setAuto({ reminders: st.reminders, followups: st.followups, delayAnnouncements: st.delayAnnouncements, googleReviews: st.googleReviews });
     }).catch(error);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -296,16 +296,8 @@ export default function Setup() {
           {step === 3 && (
             <StepFrame n={3} title="Connect your WhatsApp number"
               back={() => setStep(2)}
-              skip={() => save('whatsapp', { choice: wa.choice, number: '' }, 4)}
+              skip={() => save('whatsapp', { choice: 'CURRENT', number: '' }, 4)}
               footer={<button className="btn btn-primary btn-lg" disabled={saving} onClick={() => save('whatsapp', wa, 4)}>Continue</button>}>
-              <div className="grid-2">
-                <RadioCard on={wa.choice === 'CURRENT'} onClick={() => setWa({ ...wa, choice: 'CURRENT' })} title="Use our current number"
-                  text="The number already printed on your board and cards." tag="Recommended" />
-                <RadioCard on={wa.choice === 'NEW'} onClick={() => setWa({ ...wa, choice: 'NEW' })} title="Get a new number"
-                  text="We issue a fresh business number for the clinic." tag="Ready in about a day" />
-              </div>
-              {wa.choice === 'CURRENT' ? (
-                <>
                   <div className="field">
                     <label>Clinic WhatsApp number</label>
                     <div className="input-prefix lg"><span>+91</span><input value={wa.number} onChange={(e) => setWa({ ...wa, number: e.target.value })} /></div>
@@ -345,10 +337,6 @@ export default function Setup() {
                       </button>
                     </div>
                   )}
-                </>
-              ) : (
-                <div className="banner info">We'll set up a new business number for {clinicName} and message you on {s.ownerPhone ?? 'your mobile'} when it's ready. Carry on with the rest meanwhile.</div>
-              )}
             </StepFrame>
           )}
 
@@ -376,7 +364,7 @@ export default function Setup() {
                 <SummaryRow ok title="Clinic" value={`${clinicName} · ${(s.languages ?? clinic.languages).map(langName).join(', ')}`} onEdit={() => setStep(1)} />
                 <SummaryRow ok={s.doctors.length > 0} title="Doctors" value={s.doctors.length ? `${s.doctors.length} doctor${s.doctors.length > 1 ? 's' : ''} · ${dayRange(s.days)}` : 'None added yet'} onEdit={() => setStep(2)} />
                 <SummaryRow ok={s.apiConnected || s.whatsappConnected} title="WhatsApp"
-                  value={s.whatsappNumberChoice === 'NEW' ? 'New number requested · ready in about a day' : s.whatsappNumber ? `${s.whatsappNumber} · ${s.apiConnected ? 'connected' : s.whatsappConnected ? 'test mode' : 'not connected yet'}` : 'Not added yet'}
+                  value={s.whatsappNumber ? `${s.whatsappNumber} · ${s.apiConnected ? 'connected' : s.whatsappConnected ? 'test mode' : 'not connected yet'}` : 'Not added yet'}
                   onEdit={() => setStep(3)} />
                 <SummaryRow ok title="Automations" value={`${autoOn} of 6 on`} onEdit={() => setStep(4)} />
               </div>
@@ -464,15 +452,6 @@ function HoursCard({ icon, label, value, fallback, onChange }: {
   );
 }
 
-function RadioCard({ on, onClick, title, text, tag }: { on: boolean; onClick: () => void; title: string; text: string; tag: string }) {
-  return (
-    <button className={`radio-card ${on ? 'on' : ''}`} onClick={onClick}>
-      <div className="row"><b>{title}</b><span className={`radio ${on ? 'on' : ''}`} /></div>
-      <p>{text}</p>
-      <span className="tag">{tag}</span>
-    </button>
-  );
-}
 
 function AutoRow({ icon, title, sub, on, set, always, soon }: {
   icon: ReactNode; title: string; sub: string; on?: boolean; set?: (v: boolean) => void; always?: boolean; soon?: boolean;
