@@ -204,7 +204,6 @@ export default function Setup() {
                 <span className={`num ${complete ? 'done' : ''}`}>{complete ? <Check size={16} /> : n}</span>
                 <span className="col" style={{ textAlign: 'left' }}>
                   <b>{st.title}</b>
-                  <span>{st.sub}</span>
                 </span>
               </button>
             );
@@ -408,7 +407,6 @@ export default function Setup() {
               ))}
             </div>
           </div>
-          <p className="muted" style={{ fontSize: 13.5, marginTop: 14, lineHeight: 1.5 }}>{preview[step].caption}</p>
         </aside>
       </div>
     </div>
@@ -426,7 +424,7 @@ function StepFrame({ n, title, sub, children, footer, back, skip }: {
       <div className="card setup-card">{children}</div>
       <div className="row mt-24">
         {back && <button className="btn btn-plain btn-lg" style={{ background: '#fff' }} onClick={back}>Back</button>}
-        <span className="muted" style={{ fontSize: 14 }}>Progress saves automatically.</span>
+        <span />
         <span className="right row gap-12">
           {skip && <button className="btn btn-ghost btn-lg" style={{ color: 'var(--muted)' }} onClick={skip}>Skip for now</button>}
           {footer}
