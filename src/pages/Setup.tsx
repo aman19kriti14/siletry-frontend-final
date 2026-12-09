@@ -253,7 +253,7 @@ export default function Setup() {
                     );
                   })}
                 </div>
-                <span className="hint">Siletry understands patients writing in any of these. Replies are in English for now; Kannada and Hindi replies are coming next.</span>
+                <span className="hint">Siletry replies in English or Hindi, matching how the patient writes (Hindi in English letters counts too). The first language you pick is used for walk-ins who haven't messaged yet. Kannada, Tamil and Telugu replies are coming.</span>
               </div>
             </StepFrame>
           )}

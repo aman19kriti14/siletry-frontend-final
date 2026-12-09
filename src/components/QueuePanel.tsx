@@ -1,15 +1,18 @@
 import { useState } from 'react';
-import { BellRing, ChevronsUp, SkipForward, UserPlus, CheckCircle2, UserX } from 'lucide-react';
+import { BellRing, ChevronsUp, SkipForward, UserPlus, CheckCircle2, UserX, Printer } from 'lucide-react';
 import { api } from '../api/client';
-import type { Doctor, PatientRow, QueueView } from '../api/types';
+import type { AppointmentRow, Doctor, PatientRow, QueueView } from '../api/types';
 import { useFetch } from '../lib/useFetch';
 import { useToast } from '../lib/toast';
 import { Modal, Toggle } from './ui';
 import { qs } from '../api/client';
+import { useAuth } from '../lib/auth';
+import { printToken } from '../lib/printToken';
 
 /** Live lobby queue per doctor: who's in, who's waiting, and the Call next button. */
 export default function QueuePanel({ onChanged }: { onChanged: () => void }) {
   const { data, reload } = useFetch<QueueView[]>('/api/queue', { pollMs: 15000 });
+  const { clinic } = useAuth();
   const { toast, error } = useToast();
   const [walkIn, setWalkIn] = useState(false);
   const [busy, setBusy] = useState<number | null>(null);
@@ -54,10 +57,10 @@ export default function QueuePanel({ onChanged }: { onChanged: () => void }) {
       <div className="row mb-16">
         <h3 style={{ fontSize: 18 }}>Lobby queue</h3>
         <span className="muted" style={{ fontSize: 13.5 }}>Tap Call next when you call a name. Patients get told on WhatsApp.</span>
-        <button className="btn btn-outline btn-sm right" onClick={() => setWalkIn(true)}><UserPlus /> Add walk-in</button>
+        <button className="btn btn-primary right" onClick={() => setWalkIn(true)}><UserPlus /> Give token</button>
       </div>
       {queues.length === 0 ? (
-        <div className="card card-pad muted mb-24">Nobody has checked in yet today. Patients scan the desk QR code or you can check them in from the list below.</div>
+        <div className="card card-pad muted mb-24">Nobody has checked in yet today. Tap Give token when a patient comes to the desk, or check in a booked patient from the list below.</div>
       ) : (
         <div className="queue-grid">
           {queues.map((q) => (
@@ -106,6 +109,7 @@ export default function QueuePanel({ onChanged }: { onChanged: () => void }) {
                       </div>
                       <div className="muted" style={{ fontSize: 12.5 }}>Waiting {w.waitedMinutes} min · in ~{w.etaMinutes} min</div>
                     </div>
+                    <button className="icon-btn" title="Print token slip" onClick={() => printToken({ clinicName: clinic?.name, token: w.tokenNumber, patientName: w.patientName, doctorName: q.doctorName, ahead: w.position - 1 })}><Printer /></button>
                     <button className="icon-btn" title="Move to front" onClick={() => act(() => api.post(`/api/queue/appointments/${w.appointmentId}/move-to-front`))}><ChevronsUp /></button>
                     <button className="icon-btn" title="Stepped out: move to end" onClick={() => act(() => api.post(`/api/queue/appointments/${w.appointmentId}/skip`), 'Moved to the end of the line')}><SkipForward /></button>
                   </div>
@@ -130,38 +134,81 @@ export default function QueuePanel({ onChanged }: { onChanged: () => void }) {
 }
 
 function WalkInModal({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
+  const { clinic } = useAuth();
   const { data: doctors } = useFetch<Doctor[]>('/api/doctors');
+  const active = (doctors ?? []).filter((d) => d.active);
   const [doctorId, setDoctorId] = useState<number | ''>('');
-  const [q, setQ] = useState('');
-  const [results, setResults] = useState<PatientRow[]>([]);
-  const [picked, setPicked] = useState<PatientRow | null>(null);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [picked, setPicked] = useState<PatientRow | null>(null);
+  const [matches, setMatches] = useState<PatientRow[]>([]);
   const [reason, setReason] = useState('');
   const [emergency, setEmergency] = useState(false);
   const [saving, setSaving] = useState(false);
-  const { toast, error } = useToast();
+  const [done, setDone] = useState<AppointmentRow | null>(null);
+  const [fieldError, setFieldError] = useState('');
+  const { error } = useToast();
 
-  const search = async (v: string) => {
-    setQ(v);
-    setPicked(null);
-    if (v.trim().length < 2) return setResults([]);
+  const digits = phone.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  const phoneOk = digits.length === 0 || /^[6-9]\d{9}$/.test(digits);
+  const docId = doctorId || (active.length === 1 ? active[0].id : '');
+
+  // Look up registered patients as the receptionist types a name or a full mobile number
+  const lookup = async (q: string) => {
+    if (q.trim().length < 3) return setMatches([]);
     try {
-      setResults(await api.get<PatientRow[]>('/api/search' + qs({ q: v })));
+      const rows = await api.get<PatientRow[]>('/api/search' + qs({ q }));
+      setMatches(rows.filter((p) => p.phone).slice(0, 5));
     } catch {
-      setResults([]);
+      setMatches([]);
     }
   };
 
-  const docId = doctorId || doctors?.find((d) => d.active)?.id;
+  const onName = (v: string) => {
+    setName(v);
+    setPicked(null);
+    setFieldError('');
+    lookup(v);
+  };
+  const onPhone = (v: string) => {
+    setPhone(v);
+    setPicked(null);
+    setFieldError('');
+    const d = v.replace(/\D/g, '');
+    if (d.length >= 10) lookup(d.slice(-10));
+    else if (!name.trim()) setMatches([]);
+  };
+  const pick = (p: PatientRow) => {
+    setPicked(p);
+    setName(p.name);
+    setPhone(p.phone.replace(/^\+91\s*/, ''));
+    setMatches([]);
+  };
+
+  const reset = () => {
+    setDone(null);
+    setName('');
+    setPhone('');
+    setPicked(null);
+    setMatches([]);
+    setReason('');
+    setEmergency(false);
+    setFieldError('');
+  };
+
   const submit = async () => {
+    if (!name.trim() && !picked) return setFieldError('Write the patient\'s name');
+    if (!phoneOk) return setFieldError('Mobile number should be 10 digits. Leave it empty if they have no phone.');
+    if (!docId) return setFieldError('Choose the doctor');
     setSaving(true);
     try {
-      await api.post('/api/queue/walk-in', {
-        patientId: picked?.id, name: picked ? undefined : name, phone: picked ? undefined : phone,
+      const row = await api.post<AppointmentRow>('/api/queue/walk-in', {
+        patientId: picked?.id,
+        name: name.trim(),
+        phone: picked ? undefined : digits || undefined,
         doctorId: docId, reason, emergency,
       });
-      toast('Added to the queue. Token sent on WhatsApp.');
+      setDone(row);
       onDone();
     } catch (e) {
       error(e);
@@ -170,47 +217,83 @@ function WalkInModal({ onClose, onDone }: { onClose: () => void; onDone: () => v
     }
   };
 
+  if (done) {
+    const doctor = active.find((d) => d.id === done.doctorId);
+    const slip = { clinicName: clinic?.name, token: done.tokenNumber, patientName: done.patientName, doctorName: doctor?.name ?? done.doctorName };
+    return (
+      <Modal
+        title="Token given"
+        onClose={onClose}
+        footer={
+          <>
+            <button className="btn btn-plain" onClick={onClose}>Close</button>
+            <button className="btn btn-outline" onClick={() => printToken(slip)}><Printer /> Print slip</button>
+            <button className="btn btn-primary" onClick={reset}><UserPlus /> Next patient</button>
+          </>
+        }
+      >
+        <div className="token-done">
+          <div className="muted">Token number</div>
+          <div className="big">#{done.tokenNumber}</div>
+          <div style={{ fontSize: 18, fontWeight: 600 }}>{done.patientName}</div>
+          <div className="muted">{slip.doctorName}</div>
+          <div className="muted mt-12" style={{ fontSize: 14 }}>
+            {digits || picked ? 'Token also sent on WhatsApp.' : 'No phone, so write the token on a slip or print it.'}
+          </div>
+        </div>
+      </Modal>
+    );
+  }
+
   return (
     <Modal
-      title="Add a walk-in"
-      sub="For patients who didn't scan the desk QR code."
+      title="Give a token"
+      sub="For patients at the desk. Only the name and doctor are needed."
       onClose={onClose}
       footer={
         <>
           <button className="btn btn-plain" onClick={onClose}>Cancel</button>
-          <button className="btn btn-primary" disabled={saving || (!picked && !phone.trim())} onClick={submit}>Add to queue</button>
+          <button className="btn btn-primary btn-lg" disabled={saving} onClick={submit}>Give token</button>
         </>
       }
     >
       <div className="col gap-16">
         <div className="field">
-          <label>Existing patient</label>
-          <input className="input" placeholder="Search name or phone" value={picked ? picked.name : q} onChange={(e) => search(e.target.value)} />
-          {!picked && results.map((p) => (
-            <div key={p.id} className="row" style={{ padding: '8px 4px', cursor: 'pointer' }} onClick={() => { setPicked(p); setResults([]); }}>
-              <b>{p.name}</b><span className="muted">{p.phone}</span>
-            </div>
-          ))}
+          <label>Patient name</label>
+          <input className="input input-lg" value={name} onChange={(e) => onName(e.target.value)} placeholder="Ramesh Kumar" autoComplete="off" />
         </div>
-        {!picked && (
-          <div className="grid-2">
-            <div className="field"><label>Or new: name</label><input className="input" value={name} onChange={(e) => setName(e.target.value)} /></div>
-            <div className="field"><label>Mobile</label><div className="input-prefix"><span>+91</span><input value={phone} onChange={(e) => setPhone(e.target.value)} /></div></div>
+        <div className="field">
+          <label>Mobile number <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label>
+          <div className="input-prefix"><span>+91</span><input inputMode="numeric" value={phone} onChange={(e) => onPhone(e.target.value)} placeholder="98765 43210" autoComplete="off" /></div>
+          <div className="muted" style={{ fontSize: 13 }}>Leave empty if they have no phone. With a number they get the token on WhatsApp.</div>
+        </div>
+        {!picked && matches.length > 0 && (
+          <div className="match-list">
+            <div className="muted" style={{ fontSize: 13 }}>Already registered? Tap to use their record:</div>
+            {matches.map((p) => (
+              <button key={p.id} type="button" className="match" onClick={() => pick(p)}>
+                <b>{p.name}</b><span className="muted">{p.phone}</span>
+              </button>
+            ))}
           </div>
         )}
-        <div className="grid-2">
+        {picked && <div className="banner info" style={{ padding: '8px 12px' }}>Using {picked.name}'s record ({picked.phone}).</div>}
+        {active.length > 1 && (
           <div className="field">
             <label>Doctor</label>
-            <select className="select" value={docId ?? ''} onChange={(e) => setDoctorId(Number(e.target.value))}>
-              {(doctors ?? []).filter((d) => d.active).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
-            </select>
+            <div className="chip-group">
+              {active.map((d) => (
+                <button key={d.id} type="button" className={`chip chip-lg ${docId === d.id ? 'on' : ''}`} onClick={() => { setDoctorId(d.id); setFieldError(''); }}>{d.name}</button>
+              ))}
+            </div>
           </div>
-          <div className="field"><label>Reason</label><input className="input" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Fever" /></div>
-        </div>
+        )}
+        <div className="field"><label>Problem <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label><input className="input" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Fever" /></div>
         <div className="setting-row">
           <div className="txt"><b>Emergency</b><span>Goes to the front of the queue</span></div>
           <Toggle checked={emergency} onChange={setEmergency} />
         </div>
+        {fieldError && <div className="banner warn" style={{ padding: '8px 12px' }}>{fieldError}</div>}
       </div>
     </Modal>
   );
