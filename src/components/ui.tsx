@@ -145,3 +145,30 @@ export function statusAccent(status: AppointmentStatus, emergency: boolean): str
     default: return '#3f7a4f';
   }
 }
+
+const TIME_STEP_MIN = 15;
+
+function timeLabel(hhmm: string) {
+  const [h, m] = hhmm.split(':').map(Number);
+  const ap = h < 12 ? 'am' : 'pm';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${String(m).padStart(2, '0')} ${ap}`;
+}
+
+const TIME_OPTIONS = Array.from({ length: (24 * 60) / TIME_STEP_MIN }, (_, i) => {
+  const mins = i * TIME_STEP_MIN;
+  return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+});
+
+/** Time picker in 15-minute steps ("9:30 am"), instead of the browser's minute-by-minute one. Value is "HH:mm". */
+export function TimeSelect({ value, onChange, disabled, style }: {
+  value: string; onChange: (v: string) => void; disabled?: boolean; style?: React.CSSProperties;
+}) {
+  const v = (value || '').slice(0, 5);
+  const options = v && !TIME_OPTIONS.includes(v) ? [...TIME_OPTIONS, v].sort() : TIME_OPTIONS;
+  return (
+    <select className="select" style={{ width: 130, ...style }} disabled={disabled} value={v} onChange={(e) => onChange(e.target.value)}>
+      {options.map((t) => <option key={t} value={t}>{timeLabel(t)}</option>)}
+    </select>
+  );
+}

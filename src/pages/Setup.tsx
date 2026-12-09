@@ -7,7 +7,7 @@ import { api } from '../api/client';
 import type { Block, Day, SetupDoctor, SetupState } from '../api/types';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
-import { Loading, Toggle } from '../components/ui';
+import { Loading, TimeSelect, Toggle } from '../components/ui';
 import WhatsAppConnectForm from '../components/WhatsAppConnectForm';
 import Logo from '../components/Logo';
 import { DAYS, fmtClock, langName } from '../lib/format';
@@ -453,9 +453,9 @@ function HoursCard({ icon, label, value, fallback, onChange }: {
           </label>
           {value && (
             <>
-              <input className="input" type="time" style={{ width: 120 }} value={value.start} onChange={(e) => onChange({ ...value, start: e.target.value })} />
+              <TimeSelect value={value.start} onChange={(v) => onChange({ ...value, start: v })} />
               <span className="muted">to</span>
-              <input className="input" type="time" style={{ width: 120 }} value={value.end} onChange={(e) => onChange({ ...value, end: e.target.value })} />
+              <TimeSelect value={value.end} onChange={(v) => onChange({ ...value, end: v })} />
             </>
           )}
         </div>

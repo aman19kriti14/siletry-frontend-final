@@ -4,7 +4,7 @@ import type { ClinicView } from '../api/types';
 import { useFetch } from '../lib/useFetch';
 import { useToast } from '../lib/toast';
 import { useAuth } from '../lib/auth';
-import { Loading, Toggle } from '../components/ui';
+import { Loading, TimeSelect, Toggle } from '../components/ui';
 
 export default function Automations() {
   const { data, setData } = useFetch<ClinicView>('/api/clinic');
@@ -42,8 +42,7 @@ export default function Automations() {
         </div>
         <div className="setting-row">
           <div className="txt"><b>Evening-before reminders</b><span>Patients reply YES, CHANGE or CANCEL. This is what brings no-shows down.</span></div>
-          <input className="input" type="time" style={{ width: 130 }} disabled={!owner || !data.remindersEnabled} value={data.reminderTime.slice(0, 5)}
-            onChange={(e) => patch({ reminderTime: e.target.value }, 'Reminder time saved')} />
+          <TimeSelect style={{ width: 130 }} disabled={!owner || !data.remindersEnabled} value={data.reminderTime.slice(0, 5)} onChange={(v) => patch({ reminderTime: v }, 'Reminder time saved')} />
           <Toggle checked={data.remindersEnabled} disabled={!owner} onChange={(v) => patch({ remindersEnabled: v })} />
         </div>
         <div className="setting-row">

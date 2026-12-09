@@ -4,7 +4,7 @@ import { api } from '../api/client';
 import type { BookingRules, Day, Doctor, HoursUpdateResult, Leave } from '../api/types';
 import { useFetch } from '../lib/useFetch';
 import { useToast } from '../lib/toast';
-import { Avatar, Empty, Loading, Modal, Toggle } from '../components/ui';
+import { Avatar, Empty, Loading, Modal, TimeSelect, Toggle } from '../components/ui';
 import { DAYS, LANGUAGES, fmtDate, fmtTime, langName, rupees, isoDate } from '../lib/format';
 
 export default function Doctors() {
@@ -142,9 +142,9 @@ function HoursEditor({ doctor, onSaved }: { doctor: Doctor; onSaved: () => void 
                 {list.length === 0 && <div className="muted" style={{ marginTop: 9 }}>Closed</div>}
                 {list.map((s, i) => (
                   <div key={i} className="sess">
-                    <input className="input" type="time" value={s.start} onChange={(e) => update(d.key, (l) => { l[i] = { ...l[i], start: e.target.value }; return l; })} />
+                    <TimeSelect value={s.start} onChange={(v) => update(d.key, (l) => { l[i] = { ...l[i], start: v }; return l; })} />
                     <span className="muted">to</span>
-                    <input className="input" type="time" value={s.end} onChange={(e) => update(d.key, (l) => { l[i] = { ...l[i], end: e.target.value }; return l; })} />
+                    <TimeSelect value={s.end} onChange={(v) => update(d.key, (l) => { l[i] = { ...l[i], end: v }; return l; })} />
                     <button className="icon-btn" onClick={() => update(d.key, (l) => l.filter((_, j) => j !== i))}><X /></button>
                   </div>
                 ))}
