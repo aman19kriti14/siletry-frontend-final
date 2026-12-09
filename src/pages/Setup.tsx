@@ -21,7 +21,8 @@ const STEPS = [
 ];
 const CLINIC_TYPES = ['General practice', 'Paediatrics', 'Dental', 'Dermatology', 'Gynaecology', 'ENT', 'Eye care', 'Orthopaedics', 'Physiotherapy', 'Diagnostics', 'Other'];
 const REPLY_LANGS = ['en', 'kn', 'hi', 'ta', 'te'];
-const SUPPORT = import.meta.env.VITE_SUPPORT_WHATSAPP as string | undefined;
+// Setup help goes to Siletry's WhatsApp. VITE_SUPPORT_WHATSAPP overrides it.
+const SUPPORT = (import.meta.env.VITE_SUPPORT_WHATSAPP as string | undefined) || '919110041685';
 
 const hhmm = (t?: string) => (t ? t.slice(0, 5) : '');
 const dayRange = (days: Day[]) => {
