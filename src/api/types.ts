@@ -121,7 +121,10 @@ export interface UsageView { month: string; businessInitiated: number; cap: numb
 export interface FollowUpView { id: number; patientId: number; doctorId?: number; title: string; dueDate: string; status: string; appointmentId?: number }
 export interface SimResult { conversationId?: number; replies: MessageView[] }
 
-export interface OtpTicket { ticket: string; maskedPhone: string; expiresInSeconds: number; resendInSeconds: number; devCode?: string }
+export interface OtpTicket {
+  ticket: string; maskedPhone?: string; expiresInSeconds: number; resendInSeconds: number; devCode?: string;
+  /** Where the code went, already masked. */ sentTo?: string; channel?: 'EMAIL' | 'WHATSAPP' | 'BOTH';
+}
 
 export interface Block { start: string; end: string }
 export interface SetupDoctor { id?: number; name: string; speciality?: string; fee?: number; slotMinutes?: number }

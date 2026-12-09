@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Building2, MessageCircle, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
-import AuthShell, { CodeInput, TestCodeBanner } from '../components/AuthShell';
+import AuthShell, { CodeInput, CodeSentHeading, TestCodeBanner } from '../components/AuthShell';
 import { useCountdown } from '../lib/useCountdown';
 import type { AuthResponse, OtpTicket } from '../api/types';
 
@@ -82,10 +82,7 @@ export default function Login() {
       {ticket ? (
         <div className="col gap-16">
           <button className="link-btn" style={{ alignSelf: 'flex-start' }} onClick={() => setTicket(null)}><ArrowLeft size={16} /> Back</button>
-          <div>
-            <h1 className="auth2-title">Check your WhatsApp</h1>
-            <p className="auth2-sub">We sent a 6-digit code to {ticket.maskedPhone}. It expires in {Math.round(ticket.expiresInSeconds / 60)} minutes.</p>
-          </div>
+          <CodeSentHeading ticket={ticket} />
           <TestCodeBanner code={ticket.devCode} />
           <CodeInput value={code} onChange={setCode} onComplete={(v) => verify(v)} />
           <div className="row muted">
@@ -101,7 +98,7 @@ export default function Login() {
           </div>
           <div className="segmented">
             <button className={mode === 'password' ? 'on' : ''} onClick={() => setMode('password')}>Password</button>
-            <button className={mode === 'otp' ? 'on' : ''} onClick={() => setMode('otp')}>OTP on WhatsApp</button>
+            <button className={mode === 'otp' ? 'on' : ''} onClick={() => setMode('otp')}>One-time code</button>
           </div>
           <form className="col gap-20" onSubmit={mode === 'password' ? submitPassword : sendCode}>
             <div className="field">
@@ -123,7 +120,7 @@ export default function Login() {
             ) : (
               <div className="banner info" style={{ alignItems: 'flex-start' }}>
                 <MessageCircle size={20} style={{ flexShrink: 0, marginTop: 1 }} />
-                <span>We'll send a 6-digit code to your WhatsApp. No password needed.</span>
+                <span>We'll email you a 6-digit code. No password needed.</span>
               </div>
             )}
             <label className="row" style={{ cursor: 'pointer', fontSize: 15 }}>

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
-import AuthShell, { CodeInput, TestCodeBanner } from '../components/AuthShell';
+import AuthShell, { CodeInput, CodeSentHeading, TestCodeBanner } from '../components/AuthShell';
 import { useCountdown } from '../lib/useCountdown';
 import type { OtpTicket } from '../api/types';
 
@@ -89,7 +89,7 @@ export default function Signup() {
               <input type={showPw ? 'text' : 'password'} required minLength={8} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" placeholder="At least 8 characters" />
               <button type="button" onClick={() => setShowPw((s) => !s)}>{showPw ? 'Hide' : 'Show'}</button>
             </div>
-            <span className="hint">You can also sign in with a code on WhatsApp anytime.</span>
+            <span className="hint">You can also sign in with a one-time code anytime.</span>
           </div>
           <div className="field"><label>Clinic name</label><input className="input input-lg" required value={f.clinicName} onChange={(e) => setF({ ...f, clinicName: e.target.value })} placeholder="Nandini Clinic" /></div>
           <div className="field">
@@ -107,11 +107,9 @@ export default function Signup() {
       ) : (
         <div className="col gap-20">
           <button className="link-btn" style={{ alignSelf: 'flex-start' }} onClick={() => setTicket(null)}><ArrowLeft size={16} /> Change details</button>
-          <div>
-            <div className="step-kicker">Step 2 of 2 · Verify</div>
-            <h1 className="auth2-title">Check your WhatsApp</h1>
-            <p className="auth2-sub">We sent a 6-digit code to {ticket.maskedPhone}. It expires in {Math.round(ticket.expiresInSeconds / 60)} minutes.</p>
-          </div>
+          <div className="step-kicker">Step 2 of 2 · Verify</div>
+          
+          <CodeSentHeading ticket={ticket} />
           <TestCodeBanner code={ticket.devCode} />
           <CodeInput value={code} onChange={setCode} onComplete={(v) => verify(v)} />
           <div className="row muted">

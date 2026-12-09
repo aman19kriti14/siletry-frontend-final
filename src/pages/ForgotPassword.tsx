@@ -3,11 +3,11 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
-import AuthShell, { CodeInput, TestCodeBanner } from '../components/AuthShell';
+import AuthShell, { CodeInput, CodeSentHeading, TestCodeBanner } from '../components/AuthShell';
 import { useCountdown } from '../lib/useCountdown';
 import type { OtpTicket } from '../api/types';
 
-/** Forgot password: email or mobile → code on WhatsApp → new password → signed in. */
+/** Forgot password: email or mobile → emailed code → new password → signed in. */
 export default function ForgotPassword() {
   const { forgotPassword, resetPassword, resend } = useAuth();
   const { toast, error } = useToast();
@@ -76,7 +76,7 @@ export default function ForgotPassword() {
           <Link className="link-btn" style={{ alignSelf: 'flex-start' }} to="/login"><ArrowLeft size={16} /> Back to sign in</Link>
           <div>
             <h1 className="auth2-title">Reset your password</h1>
-            <p className="auth2-sub">Enter the email or mobile number you signed up with. We'll send a code to your WhatsApp.</p>
+            <p className="auth2-sub">Enter the email or mobile number you signed up with. We'll email you a code.</p>
           </div>
           <div className="field">
             <label>Email or mobile</label>
@@ -85,17 +85,14 @@ export default function ForgotPassword() {
           </div>
           <div className="banner info" style={{ alignItems: 'flex-start' }}>
             <MessageCircle size={20} style={{ flexShrink: 0, marginTop: 1 }} />
-            <span>Receptionist without a mobile on file? Ask the clinic owner to set a new password in Settings → Team.</span>
+            <span>No access to that email? Ask the clinic owner to set a new password for you in Settings → Team.</span>
           </div>
           <button className="btn btn-primary btn-xl" disabled={busy}>{busy ? 'Sending code…' : 'Send code'}</button>
         </form>
       ) : (
         <form className="col gap-20" onSubmit={save}>
           <button type="button" className="link-btn" style={{ alignSelf: 'flex-start' }} onClick={() => setTicket(null)}><ArrowLeft size={16} /> Back</button>
-          <div>
-            <h1 className="auth2-title">Check your WhatsApp</h1>
-            <p className="auth2-sub">We sent a 6-digit code to {ticket.maskedPhone}. It expires in {Math.round(ticket.expiresInSeconds / 60)} minutes.</p>
-          </div>
+          <CodeSentHeading ticket={ticket} />
           <TestCodeBanner code={ticket.devCode} />
           <CodeInput value={code} onChange={setCode} />
           <div className="row muted">

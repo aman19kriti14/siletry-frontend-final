@@ -75,3 +75,17 @@ export function TestCodeBanner({ code }: { code?: string }) {
     </div>
   );
 }
+
+/** "Check your email" + where the code went. */
+export function CodeSentHeading({ ticket }: { ticket: { channel?: string; sentTo?: string; maskedPhone?: string; expiresInSeconds: number } }) {
+  const where = ticket.channel === 'WHATSAPP' ? 'WhatsApp' : ticket.channel === 'BOTH' ? 'email or WhatsApp' : 'email';
+  return (
+    <div>
+      <h1 className="auth2-title">Check your {where}</h1>
+      <p className="auth2-sub">
+        We sent a 6-digit code to {ticket.sentTo || ticket.maskedPhone}. It expires in {Math.round(ticket.expiresInSeconds / 60)} minutes.
+        {ticket.channel !== 'WHATSAPP' && ' Not in your inbox? Check spam.'}
+      </p>
+    </div>
+  );
+}
