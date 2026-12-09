@@ -55,7 +55,7 @@ export default function Setup() {
       setS(st);
       setStep(Math.min(Math.max(st.step, 1), 5));
       setClinic({
-        name: st.name, clinicType: st.clinicType || 'General practice', city: st.city || 'Bengaluru',
+        name: st.name, clinicType: st.clinicType || 'General practice', city: st.city || '',
         address: st.address || '', landmark: st.landmark || '', languages: st.languages?.length ? st.languages : ['en'],
       });
       if (st.doctors.length) {

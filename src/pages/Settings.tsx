@@ -16,6 +16,7 @@ export default function Settings() {
   const owner = user?.role === 'OWNER';
   const [f, setF] = useState({ name: '', area: '', city: '', address: '', phone: '' });
   const [adding, setAdding] = useState(false);
+  const [resetFor, setResetFor] = useState<User | null>(null);
 
   useEffect(() => {
     if (clinic) setF({ name: clinic.name, area: clinic.area ?? '', city: clinic.city ?? '', address: clinic.address ?? '', phone: clinic.phone ?? '' });
@@ -79,6 +80,9 @@ export default function Settings() {
                   <div className="muted" style={{ fontSize: 13 }}>{u.email}</div>
                 </div>
                 <span className="pill pill-gray pill-sm">{u.role.toLowerCase()}</span>
+                {owner && u.id !== user?.id && u.active && (
+                  <button className="btn btn-ghost btn-sm" onClick={() => setResetFor(u)}>New password</button>
+                )}
                 {owner && u.id !== user?.id && (
                   <button className="btn btn-ghost btn-sm" onClick={() => setActive(u, !u.active)}>{u.active ? 'Remove' : 'Restore'}</button>
                 )}
@@ -98,7 +102,32 @@ export default function Settings() {
         </div>
       </div>
       {adding && <StaffModal onClose={() => setAdding(false)} onDone={() => { setAdding(false); reloadStaff(); }} />}
+      {resetFor && <StaffPasswordModal staff={resetFor} onClose={() => setResetFor(null)} />}
     </>
+  );
+}
+
+function StaffPasswordModal({ staff, onClose }: { staff: User; onClose: () => void }) {
+  const [pw, setPw] = useState('');
+  const [saving, setSaving] = useState(false);
+  const { toast, error } = useToast();
+  const save = async () => {
+    setSaving(true);
+    try {
+      await api.post(`/api/staff/${staff.id}/password`, { password: pw });
+      toast(`New password set for ${staff.name}. Share it with them.`);
+      onClose();
+    } catch (e) {
+      error(e);
+    } finally {
+      setSaving(false);
+    }
+  };
+  return (
+    <Modal title={`New password for ${staff.name}`} sub="For team members who forgot theirs." onClose={onClose}
+      footer={<><button className="btn btn-plain" onClick={onClose}>Cancel</button><button className="btn btn-primary" disabled={saving || pw.length < 8} onClick={save}>Set password</button></>}>
+      <div className="field"><label>New password</label><input className="input" value={pw} onChange={(e) => setPw(e.target.value)} /><span className="hint">At least 8 characters</span></div>
+    </Modal>
   );
 }
 

@@ -21,7 +21,6 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [ticket, setTicket] = useState<OtpTicket | null>(null);
   const [code, setCode] = useState('');
-  const [hint, setHint] = useState<string | null>(null);
   const timer = useCountdown(0);
 
   const done = (r: AuthResponse) => nav(r.clinic.live ? '/' : '/setup', { replace: true });
@@ -104,7 +103,6 @@ export default function Login() {
             <button className={mode === 'password' ? 'on' : ''} onClick={() => setMode('password')}>Password</button>
             <button className={mode === 'otp' ? 'on' : ''} onClick={() => setMode('otp')}>OTP on WhatsApp</button>
           </div>
-          {hint && <div className="banner info">{hint}</div>}
           <form className="col gap-20" onSubmit={mode === 'password' ? submitPassword : sendCode}>
             <div className="field">
               <label>Email or mobile</label>
@@ -115,10 +113,7 @@ export default function Login() {
               <div className="field">
                 <div className="row">
                   <label>Password</label>
-                  <button type="button" className="link-btn right" onClick={() => {
-                    setMode('otp');
-                    setHint('Sign in with a WhatsApp code instead. Then set a new password in Settings.');
-                  }}>Forgot password?</button>
+                  <Link className="link-btn right" to={`/forgot-password${identifier ? `?id=${encodeURIComponent(identifier)}` : ''}`}>Forgot password?</Link>
                 </div>
                 <div className="input-suffix">
                   <input type={show ? 'text' : 'password'} required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />

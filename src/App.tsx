@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import { Loading } from './components/ui';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import ForgotPassword from './pages/ForgotPassword';
 import Setup from './pages/Setup';
 import Overview from './pages/Overview';
 import Appointments from './pages/Appointments';
@@ -38,6 +39,7 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     );

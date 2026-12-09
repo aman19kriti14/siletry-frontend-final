@@ -15,7 +15,10 @@ export default function Signup() {
   const { signupStart, signupVerify, resend } = useAuth();
   const { toast, error } = useToast();
   const nav = useNavigate();
-  const [f, setF] = useState({ name: '', email: '', phone: '', clinicName: '', doctorCount: 1 });
+  const [f, setF] = useState({ name: '', email: '', phone: '', clinicName: '', doctorCount: 1, password: '' });
+  const [showPw, setShowPw] = useState(false);
+  const [problem, setProblem] = useState('');
+  const mobile = f.phone.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
   const [ticket, setTicket] = useState<OtpTicket | null>(null);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
@@ -23,9 +26,12 @@ export default function Signup() {
 
   const start = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!/^[6-9]\d{9}$/.test(mobile)) return setProblem('Enter your 10-digit mobile number.');
+    if (f.password.length < 8) return setProblem('Choose a password of at least 8 characters.');
+    setProblem('');
     setBusy(true);
     try {
-      const t = await signupStart(f);
+      const t = await signupStart({ ...f, phone: mobile });
       setTicket(t);
       timer.reset(t.resendInSeconds);
     } catch (err) {
@@ -77,6 +83,14 @@ export default function Signup() {
             <div className="input-prefix lg"><span>+91</span><input required inputMode="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} placeholder="98450 00000" /></div>
             <span className="hint">For login codes and emergency alerts. Not shown to patients.</span>
           </div>
+          <div className="field">
+            <label>Create a password</label>
+            <div className="input-suffix">
+              <input type={showPw ? 'text' : 'password'} required minLength={8} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="new-password" placeholder="At least 8 characters" />
+              <button type="button" onClick={() => setShowPw((s) => !s)}>{showPw ? 'Hide' : 'Show'}</button>
+            </div>
+            <span className="hint">You can also sign in with a code on WhatsApp anytime.</span>
+          </div>
           <div className="field"><label>Clinic name</label><input className="input input-lg" required value={f.clinicName} onChange={(e) => setF({ ...f, clinicName: e.target.value })} placeholder="Nandini Clinic" /></div>
           <div className="field">
             <label>Doctors at the clinic</label>
@@ -86,6 +100,7 @@ export default function Signup() {
               ))}
             </div>
           </div>
+          {problem && <div className="banner warn">{problem}</div>}
           <button className="btn btn-primary btn-xl" disabled={busy}>{busy ? 'Sending code…' : 'Continue'}</button>
           <p className="muted" style={{ textAlign: 'center' }}>By continuing you agree to the <a href="#">Terms</a> and <a href="#">Privacy policy</a>.</p>
         </form>
